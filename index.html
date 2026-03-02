@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор программ обучения</title>
+    <style>
+        :root {
+            --bg-color: #FDFBF7;
+            --gold: #D4AF37;
+            --dark-gray: #333333;
+            --medium-gray: #888888;
+            --green: #4F7942;
+            --card-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            --status-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+            color: var(--dark-gray);
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        h1 {
+            font-weight: 400;
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            letter-spacing: 0.5px;
+        }
+
+        .hours-display {
+            font-size: 3rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            color: var(--gold);
+        }
+
+        /* Кастомизация ползунка */
+        .slider-container {
+            margin-bottom: 40px;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+
+        input[type=range]:focus {
+            outline: none;
+        }
+
+        /* Линия ползунка */
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            background: #E5E5E5;
+            border-radius: 2px;
+        }
+
+        /* Кружок (Thumb) */
+        input[type=range]::-webkit-slider-thumb {
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: var(--gold);
+            cursor: pointer;
+            -webkit-appearance: none;
+            margin-top: -8px;
+            box-shadow: 0 2px 6px rgba(212, 175, 55, 0.4);
+            transition: transform 0.2s ease;
+        }
+
+        input[type=range]:active::-webkit-slider-thumb {
+            transform: scale(1.2);
+        }
+
+        /* Плашка статуса */
+        .status-badge {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: #f0f0f0;
+            color: var(--medium-gray);
+            box-shadow: var(--status-shadow);
+            transition: all 0.4s ease;
+            margin-bottom: 20px;
+        }
+
+        /* Подсказка о документе */
+        .document-hint {
+            font-size: 0.85rem;
+            color: var(--medium-gray);
+            min-height: 1.2em;
+            transition: opacity 0.3s ease;
+        }
+
+        /* Динамические стили состояний */
+        .status-green {
+            background-color: rgba(79, 121, 66, 0.1);
+            color: var(--green);
+        }
+
+        .status-gold {
+            background-color: rgba(212, 175, 55, 0.15);
+            color: #997a1d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Объем программы</h1>
+    
+    <div class="hours-display"><span id="hourValue">0</span> ч.</div>
+
+    <div class="slider-container">
+        <input type="range" id="hourSlider" min="0" max="300" value="0">
+    </div>
+
+    <div id="statusBadge" class="status-badge">Выберите часы</div>
+    
+    <div id="docHint" class="document-hint"></div>
+</div>
+
+<script>
+    const slider = document.getElementById('hourSlider');
+    const display = document.getElementById('hourValue');
+    const badge = document.getElementById('statusBadge');
+    const hint = document.getElementById('docHint');
+
+    slider.oninput = function() {
+        const value = parseInt(this.value);
+        display.textContent = value;
+        
+        // Сброс классов
+        badge.classList.remove('status-green', 'status-gold');
+        
+        if (value === 0) {
+            badge.textContent = 'Выберите часы';
+            badge.style.color = 'var(--medium-gray)';
+            badge.style.backgroundColor = '#f0f0f0';
+            hint.textContent = '';
+        } 
+        else if (value >= 1 && value <= 15) {
+            badge.textContent = 'Микрокурс';
+            badge.style.color = 'var(--medium-gray)';
+            badge.style.backgroundColor = '#f0f0f0';
+            hint.textContent = 'Выдается сертификат о прохождении';
+        } 
+        else if (value >= 16 && value <= 249) {
+            badge.textContent = 'Повышение квалификации';
+            badge.classList.add('status-green');
+            hint.textContent = 'Выдается удостоверение установленного образца';
+        } 
+        else if (value >= 250) {
+            badge.textContent = 'Профессиональная переподготовка';
+            badge.classList.add('status-gold');
+            hint.textContent = 'Выдается диплом о профессиональной переподготовке';
+        }
+    }
+</script>
+
+</body>
+</html>
